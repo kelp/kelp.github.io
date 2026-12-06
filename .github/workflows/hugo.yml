@@ -21,7 +21,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd  # v6.0.2
       - name: Install Hugo (version from mise.toml)
-        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92  # v5.5.0
+        run: |
+          v=$(sed -n 's/^hugo = "\(.*\)"$/\1/p' mise.toml)
+          f="hugo_${v}_linux-amd64.tar.gz"
+          base="https://github.com/gohugoio/hugo/releases/download/v${v}"
+          curl -fsSLO "$base/$f"
+          curl -fsSL "$base/hugo_${v}_checksums.txt" | grep " $f\$" | sha256sum -c -
+          tar -xzf "$f" hugo
+          sudo mv hugo /usr/local/bin/
+          hugo version
       - name: Build
         run: hugo --gc --panicOnWarning
       - name: Upload artifact
