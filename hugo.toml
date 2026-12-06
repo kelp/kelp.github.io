@@ -1,0 +1,70 @@
+baseURL = "https://tcole.net/"
+title = "tcole.net"
+locale = "en-US"
+timeZone = "America/Los_Angeles"
+disableKinds = ["taxonomy", "term"]
+enableRobotsTXT = true
+
+[params]
+description = "Travis Cole's personal site and blog"
+
+social = [
+  { name = "GitHub", url = "https://github.com/kelp" },
+  { name = "Bluesky", url = "https://bsky.app/profile/tcole.net" },
+  { name = "Mastodon", url = "https://hachyderm.io/@kelp" },
+  { name = "LinkedIn", url = "https://www.linkedin.com/in/traviscole/" },
+]
+
+# Posts live in _posts/ (Jekyll naming) so the Bluesky crosspost
+# workflow keeps working unchanged.
+[[module.mounts]]
+source = "_posts"
+target = "content/blog"
+
+[[module.mounts]]
+source = "content"
+target = "content"
+
+[frontmatter]
+date = [":filename", ":default"]
+
+[permalinks.page]
+blog = "/:year/:month/:day/:slug/"
+
+[outputs]
+home = ["html", "atom"]
+section = ["html"]
+
+[outputFormats.atom]
+mediaType = "application/atom+xml"
+baseName = "feed"
+isPlainText = false
+rel = "alternate"
+
+[mediaTypes."application/atom+xml"]
+suffixes = ["xml"]
+
+[markup.highlight]
+noClasses = false
+
+[markup.goldmark.renderer]
+unsafe = true
+
+[minify]
+minifyOutput = true
+
+# Keep the Jekyll-era URLs of posts already shared on Bluesky.
+[[cascade]]
+url = "/ai/programming/tools/2025/03/24/llms-are-an-os-or-weird-computers.html"
+[cascade.target]
+path = "/blog/2025-03-24-llms-are-an-os-or-weird-computers"
+
+[[cascade]]
+url = "/ai/programming/tools/2025/03/27/revenge-of-the-junior-developer.html"
+[cascade.target]
+path = "/blog/2025-03-27-revenge-of-the-junior-developer"
+
+[[cascade]]
+url = "/ai/projects/tools/2025/03/29/auto-crossposting-bluesky.html"
+[cascade.target]
+path = "/blog/2025-03-29-auto-crossposting-bluesky"

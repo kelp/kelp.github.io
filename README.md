@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-This is a Jekyll-powered personal website and blog for Travis Cole. The site is automatically deployed to GitHub Pages at [tcole.net](https://tcole.net).
+This is a Hugo-powered personal website and blog for Travis Cole. The site is automatically deployed to GitHub Pages at [tcole.net](https://tcole.net).
 
 > **Note to visitors**: This repository is open-sourced to share how I've built my blog, particularly the Bluesky cross-posting functionality. Feel free to use and adapt any code or workflows for your own projects. Read the blog post about [how I automated cross-posting to Bluesky](https://tcole.net/ai/projects/tools/2025/03/29/auto-crossposting-bluesky.html).
 
@@ -10,34 +10,27 @@ This is a Jekyll-powered personal website and blog for Travis Cole. The site is 
 
 ## Features
 
-- Built with Jekyll
-- Responsive design with light/dark mode
-- Syntax highlighting using Rouge
-- Automatically deployed to GitHub Pages
+- Built with Hugo; posts are plain markdown in `_posts/`
+- Minimal design with automatic light/dark mode, no JavaScript
+- Self-hosted IBM Plex fonts
+- Automatically deployed to GitHub Pages by GitHub Actions
 - Auto-crossposting to Bluesky with AI-generated summaries
 
 ## Usage
 
 ### Local Development
 
-The site uses a `Makefile` to simplify common operations. Here are the main commands:
+Hugo is pinned in `mise.toml`; run `mise install` once. Tasks use
+[just](https://just.systems/):
 
 ```bash
-# Install dependencies
-make install
-
-# Run local server
-make serve
-
-# Create a new post
-make new-post title="My New Post"
-
-# Format markdown files (wraps at 78 characters)
-make format
-
-# Check for broken links
-make check
+just serve                 # local server with drafts
+just new-post "My Post"    # new draft in _posts/
+just build                 # build into public/
+just format                # wrap markdown at 72 characters
 ```
+
+New posts start with `draft: true`. Remove that line to publish.
 
 ### Bluesky Cross-posting
 
@@ -104,8 +97,8 @@ Posts with `draft: true` in their front matter will be skipped and not cross-pos
 ## Credits
 
 This site is built using:
-- [Jekyll](https://jekyllrb.com/) - Static site generator
-- [Rouge](https://github.com/rouge-ruby/rouge) - Syntax highlighting
+- [Hugo](https://gohugo.io/) - Static site generator
+- [IBM Plex](https://www.ibm.com/plex/) - Typeface
 - [GitHub Pages](https://pages.github.com/) - Hosting
 - [GitHub Actions](https://github.com/features/actions) - Automation and CI/CD
 - [ATProto](https://atproto.blue/en/latest/) - Bluesky API client

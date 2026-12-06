@@ -1,7 +1,5 @@
 ---
-layout: page
-title: about
-permalink: /about/
+title: About
 ---
 
 I'm Travis Cole. I'm SVP of Engineering at
@@ -17,8 +15,8 @@ such as the John Muir Trail and the Tahoe Rim Trail.
 
 ## About This Site
 
-This site was built with [Jekyll](https://jekyllrb.com/), a static site
-generator written in Ruby. The minimalist theme was created with
+This site is built with [Hugo](https://gohugo.io/), a static site
+generator written in Go. The minimalist theme was created with
 [Claude Code](https://claude.ai/code), inspired by
 [Perfect Motherfucking Website](https://perfectmotherfuckingwebsite.com/).
 I wanted a site that focuses on readability and content without

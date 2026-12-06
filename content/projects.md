@@ -1,7 +1,5 @@
 ---
-layout: page
-title: projects
-permalink: /projects/
+title: Projects
 ---
 
 A collection of open-source tools and projects I've created.

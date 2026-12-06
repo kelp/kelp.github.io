@@ -287,20 +287,8 @@ def process_post(post_path: str, published_posts: Set[str]) -> Optional[Dict]:
         # Extract the slug without file extension, ensuring we handle both .md and .markdown
         clean_slug = slug.replace('.markdown', '').replace('.md', '')
         
-        # Jekyll URL format based on sample posts
-        if categories and len(categories) > 0:
-            # First category becomes part of the URL (common Jekyll pattern)
-            # Based on the sample URLs from the site
-            if isinstance(categories, list):
-                # When 'categories' is a list, typically from front matter like: categories: [ai, programming, tools]
-                category_path = "/".join(categories)
-                post_url = f"{SITE_URL}/{category_path}/{date_path}/{clean_slug}.html"
-            else:
-                # When 'categories' is a single string
-                post_url = f"{SITE_URL}/{categories}/{date_path}/{clean_slug}.html"
-        else:
-            # No categories, use the default Jekyll URL format
-            post_url = f"{SITE_URL}/{date_path}/{clean_slug}.html"
+        # Hugo permalink for posts: /:year/:month/:day/:slug/ (see hugo.toml)
+        post_url = f"{SITE_URL}/{date_path}/{clean_slug}/"
         
         # Calculate available space for the summary
         intro = "A new post on my blog:\n\n"
