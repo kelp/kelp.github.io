@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{ partial "head.html" . }}
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="name" href="/">{{ site.Title }}</a>
+    <nav>
+      {{- $section := .Section }}
+      <a href="/blog/"{{ if eq $section "blog" }} aria-current="page"{{ end }}>Writing</a>
+      <a href="/projects/"{{ if eq .RelPermalink "/projects/" }} aria-current="page"{{ end }}>Projects</a>
+      <a href="/about/"{{ if eq .RelPermalink "/about/" }} aria-current="page"{{ end }}>About</a>
+    </nav>
+  </header>
+  <main>
+{{ block "main" . }}{{ end }}
+  </main>
+  <footer class="site-footer">
+    {{- range site.Params.social }}
+    <a href="{{ .url }}" rel="me">{{ .name }}</a>
+    {{- end }}
+    <a href="/feed.xml">RSS</a>
+  </footer>
+</div>
+</body>
+</html>
