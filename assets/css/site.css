@@ -1,23 +1,10 @@
-@font-face {
-  font-family: "IBM Plex Sans";
-  src: url("/fonts/plex-sans.woff2") format("woff2");
-  font-weight: 100 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBM Plex Sans";
-  src: url("/fonts/plex-sans-italic.woff2") format("woff2");
-  font-weight: 100 700;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("/fonts/plex-mono.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
+/* System fonts only: nothing to download. */
+:root {
+  --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", Menlo,
+    Consolas, "Liberation Mono", monospace;
 }
 
 :root {
@@ -58,9 +45,9 @@ html {
 }
 body {
   margin: 0;
-  font-family: "IBM Plex Sans", system-ui, sans-serif;
-  font-size: 17px;
-  line-height: 1.65;
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -73,7 +60,8 @@ body {
   flex-wrap: wrap;
   gap: .5rem 1.25rem;
   padding: 3rem 0 4rem;
-  font-size: .9rem;
+  font-family: var(--sans);
+  font-size: .85rem;
 }
 .site-header .name {
   font-weight: 600;
@@ -86,12 +74,12 @@ body {
 .site-header nav a:hover,
 .site-header nav a[aria-current] { color: var(--fg); }
 
-h1, h2, h3, h4 { line-height: 1.25; letter-spacing: -0.015em; font-weight: 600; }
+h1, h2, h3, h4 { font-family: var(--sans); line-height: 1.25; letter-spacing: -0.015em; font-weight: 600; }
 h1 { font-size: 1.85rem; margin: 0 0 .4rem; letter-spacing: -0.025em; }
 h2 { font-size: 1.3rem; margin: 2.5rem 0 .75rem; }
 h3 { font-size: 1.05rem; margin: 2rem 0 .5rem; }
 h4 { font-size: 1rem; margin: 1.5rem 0 .5rem; }
-.meta { color: var(--muted); font-size: .85rem; margin: 0 0 2.5rem; }
+.meta { font-family: var(--sans); color: var(--muted); font-size: .8rem; margin: 0 0 2.5rem; }
 p, ul, ol, dl, table { margin: 0 0 1.2rem; }
 li { margin: .25rem 0; }
 img { max-width: 100%; height: auto; }
@@ -106,8 +94,8 @@ a {
 a:hover { text-decoration-color: currentColor; }
 
 code {
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: .86em;
+  font-family: var(--mono);
+  font-size: .8em;
   background: var(--code-bg);
   padding: .1em .3em;
   border-radius: 4px;
@@ -117,10 +105,11 @@ pre {
   padding: 1rem 1.15rem;
   border-radius: 8px;
   overflow-x: auto;
+  font-size: .8em;
   line-height: 1.5;
   margin: 0 0 1.5rem;
 }
-pre code { background: none; padding: 0; font-size: .8em; }
+pre code { background: none; padding: 0; font-size: .92em; }
 
 blockquote {
   margin: 0 0 1.2rem;
@@ -129,14 +118,15 @@ blockquote {
   color: var(--muted);
 }
 hr { border: 0; border-top: 1px solid var(--rule); margin: 3rem 0; }
-table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+table { border-collapse: collapse; width: 100%; font-family: var(--sans); font-size: .9rem; }
 th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid var(--rule); }
 
 .posts { list-style: none; padding: 0; margin: 0; }
 .posts li { display: flex; align-items: baseline; gap: 1.5rem; padding: .35rem 0; margin: 0; }
 .posts time {
+  font-family: var(--sans);
   color: var(--muted);
-  font-size: .9rem;
+  font-size: .85rem;
   min-width: 6.5rem;
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
@@ -144,6 +134,7 @@ th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid var(--
 .posts a { text-decoration: none; }
 .posts a:hover { text-decoration: underline; text-decoration-color: var(--link-line); }
 .label {
+  font-family: var(--sans);
   text-transform: uppercase;
   letter-spacing: .08em;
   font-size: .72rem;
@@ -157,13 +148,14 @@ th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid var(--
   flex-wrap: wrap;
   gap: .5rem 1.25rem;
   padding: 5rem 0 4rem;
+  font-family: var(--sans);
   font-size: .85rem;
 }
 .site-footer a { color: var(--muted); text-decoration: none; }
 .site-footer a:hover { color: var(--fg); }
 
 @media (max-width: 30rem) {
-  body { font-size: 16px; }
+  body { font-size: 17px; }
   .site-header { padding: 2rem 0 3rem; }
   .posts li { flex-direction: column; gap: 0; padding: .5rem 0; }
 }

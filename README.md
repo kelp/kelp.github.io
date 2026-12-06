@@ -12,7 +12,7 @@ This is a Hugo-powered personal website and blog for Travis Cole. The site is au
 
 - Built with Hugo; posts are plain markdown in `_posts/`
 - Minimal design with automatic light/dark mode, no JavaScript
-- Self-hosted IBM Plex fonts
+- System fonts only (Charter text, system sans frame): no font downloads
 - Automatically deployed to GitHub Pages by GitHub Actions
 - Auto-crossposting to Bluesky with AI-generated summaries
 
@@ -98,7 +98,6 @@ Posts with `draft: true` in their front matter will be skipped and not cross-pos
 
 This site is built using:
 - [Hugo](https://gohugo.io/) - Static site generator
-- [IBM Plex](https://www.ibm.com/plex/) - Typeface
 - [GitHub Pages](https://pages.github.com/) - Hosting
 - [GitHub Actions](https://github.com/features/actions) - Automation and CI/CD
 - [ATProto](https://atproto.blue/en/latest/) - Bluesky API client

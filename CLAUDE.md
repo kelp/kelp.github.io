@@ -14,7 +14,8 @@ Hugo version is pinned in `mise.toml`; CI reads the same file.
   Date and slug come from the filename.
 - Pages: `content/*.md`. Home intro: `content/_index.md`.
 - Templates: `layouts/`. CSS: `assets/css/site.css` (inlined).
-- Fonts: `static/fonts/` (IBM Plex, OFL).
+- Fonts: system fonts only, stacks in `site.css`. Do not add web
+  fonts.
 
 ## URLs
 - New posts: `/:year/:month/:day/:slug/`. The crosspost script
